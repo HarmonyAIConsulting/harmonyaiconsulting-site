@@ -1,4 +1,6 @@
-/* HALI website chat box (Harmony AI, 2026-11-09). Replaces the GoHighLevel chat bubble.
+/* Hali website chat box (Harmony AI, 2026-11-09; wording updated 2026-12-04: "Hali, the Harmony AI receptionist",
+   a visible AI assistant label, always the full business name). Replaces the GoHighLevel chat bubble.
+   Open it from any link to #chat-with-hali (works across pages and from apps: /#chat-with-hali), or data-hali-chat.
    Add to a page:  <script src="/hali-chat.js" data-endpoint="https://voice.harmonyaiconsulting.com/chat" data-site="index" defer></script>
    data-site: "harmony" (Harmony AI site) or "index" (Brunswick County Index). No cookies; the chat id lives only in this tab.
    data-icon: image URL for a round face on the button.  data-side: "right" (default) or "left".  data-mobile-bottom: px above the bottom on phones (to clear a fixed bottom bar). */
@@ -13,7 +15,12 @@
   var MOBILE = (me && me.getAttribute("data-mobile")) || "pill";
   var MB = parseInt((me && me.getAttribute("data-mobile-bottom")) || "20", 10) || 20;
   if (!ENDPOINT) return;
-  var FALLBACK = "Sorry, I couldn't connect. Please call (910) 294-5771 or email harmony@harmonyaiconsulting.com.";
+  if (ICON) { var pl = document.createElement("link"); pl.rel = "preload"; pl.as = "image"; pl.href = ICON; document.head.appendChild(pl); }
+  var FALLBACK = "Sorry, chat isn't working right now. Call or text (910) 294-5771.";
+  var TITLE = "Chat with Hali, the Harmony AI receptionist";
+  var GREETING = SITE === "index"
+    ? "Hi, I'm Hali, the Harmony AI receptionist. I answer questions about listing or advertising a business on Brunswick County Index: Free, Enhanced and Featured listings, and Brunswick Permit Radar. For places to eat, stay or visit, use Ask Brunswick AI on this site."
+    : "Hi, I'm Hali, the Harmony AI receptionist. Ask me about Harmony AI's services and prices, or leave a message and Harmony AI will get back to you.";
   var sid;
   try { sid = sessionStorage.getItem("hali-chat-id"); } catch (e) {}
   if (!sid) {
@@ -32,14 +39,17 @@
     "background:#0d0b18;color:#f4f2ff;border:1px solid rgba(0,212,200,.45);box-shadow:0 20px 50px rgba(0,0,0,.5);",
     "font:400 18px/1.5 system-ui,sans-serif}",
     ".hc-panel[hidden]{display:none}",
-    ".hc-btn img{width:46px;height:46px;border-radius:50%;border:2px solid #fff;flex:none;object-fit:cover;background:#0d0b18}",
+    ".hc-face{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;",
+    "border:2px solid #fff;flex:none;overflow:hidden;background:#D4AF37;color:#1a1405;font:800 22px/1 system-ui,sans-serif}",
+    ".hc-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}",
+    ".hc-face.hc-ready img{opacity:1}",
     ".hc-btn:hover{transform:translateY(-2px)}",
     ".hc-btn.hc-open{display:none}",
     ".hc-t-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}",
     (MOBILE === "hide" ? "@media (max-width:767.98px){.hc-btn{display:none}}" : ""),
     (MOBILE === "avatar" ? "@media (max-width:767.98px){.hc-btn{width:56px;height:56px;min-height:0;padding:0;justify-content:center;border-radius:50%;right:16px}" +
-      ".hc-btn img{width:50px;height:50px;border:0}.hc-btn .hc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}" : ""),
-    "@media (max-width:639px){.hc-btn{bottom:calc(" + MB + "px + env(safe-area-inset-bottom,0px));padding:7px 18px 7px 7px;min-height:52px;font-size:17px}.hc-btn img{width:38px;height:38px}" +
+      ".hc-btn .hc-face{width:50px;height:50px;border:0}.hc-btn .hc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}" : ""),
+    "@media (max-width:639px){.hc-btn{bottom:calc(" + MB + "px + env(safe-area-inset-bottom,0px));padding:7px 18px 7px 7px;min-height:52px;font-size:17px}.hc-btn .hc-face{width:38px;height:38px;font-size:18px}" +
     ".hc-panel{bottom:calc(" + (MB + 64) + "px + env(safe-area-inset-bottom,0px));height:min(520px,calc(100vh - " + (MB + 96) + "px))}" +
     ".hc-panel textarea{font-size:16px}}",
     ".hc-head{padding:14px 18px;background:linear-gradient(135deg,rgba(0,212,200,.18),rgba(139,47,201,.25));",
@@ -54,21 +64,35 @@
     ".hc-form textarea{flex:1;resize:none;min-height:48px;max-height:120px;padding:10px 12px;border-radius:12px;",
     "border:1px solid rgba(255,255,255,.25);background:#15122a;color:#fff;font:inherit}",
     ".hc-form button{min-width:76px;border:0;border-radius:12px;background:#D4AF37;color:#1a1405;font:700 18px system-ui,sans-serif;cursor:pointer}",
-    ".hc-note{font-size:15px;opacity:.8;padding:0 16px 10px}"
+    ".hc-note{font-size:15px;opacity:.9;padding:0 16px 10px;margin:0}.hc-note a{color:#00D4C8;font-weight:700}",
+    ".hc-ai{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font:700 13px/1.4 system-ui,sans-serif;",
+    "background:#D4AF37;color:#1a1405;vertical-align:middle}",
+    ".hc-t small{display:block;font-size:14px;font-weight:600;opacity:.92}"
   ].join("");
   document.head.appendChild(css);
 
   var btn = document.createElement("button");
   btn.className = "hc-btn"; btn.type = "button"; btn.setAttribute("aria-expanded", "false");
-  if (ICON) { var av = document.createElement("img"); av.src = ICON; av.alt = ""; av.width = 46; av.height = 46; btn.appendChild(av); }
-  var label = document.createElement("span"); label.className = "hc-t"; label.textContent = "Chat with HALI";
-  btn.appendChild(label); btn.setAttribute("aria-label", "Chat with HALI");
+  // The gold "H" shows at once; Hali's face fades in over it once loaded (never an empty circle, 2026-12-04).
+  var face = document.createElement("span"); face.className = "hc-face"; face.setAttribute("aria-hidden", "true");
+  face.textContent = "H"; btn.appendChild(face);
+  if (ICON) {
+    var av = new Image(); av.alt = ""; av.width = 46; av.height = 46; av.decoding = "async";
+    av.onload = function () { face.classList.add("hc-ready"); };
+    av.onerror = function () { if (av.parentNode) av.parentNode.removeChild(av); };
+    av.src = ICON; face.appendChild(av);
+    if (av.complete && av.naturalWidth) face.classList.add("hc-ready");
+  }
+  var label = document.createElement("span"); label.className = "hc-t";
+  label.innerHTML = "Chat with Hali<small>the Harmony AI receptionist</small>";   // fixed text, nothing from the server
+  btn.appendChild(label); btn.setAttribute("aria-label", TITLE);
   var panel = document.createElement("section");
-  panel.className = "hc-panel"; panel.hidden = true; panel.setAttribute("aria-label", "Chat with HALI");
-  panel.innerHTML = '<div class="hc-head"><div><b>HALI</b><small>Harmony\'s AI assistant</small></div>' +
+  panel.className = "hc-panel"; panel.hidden = true; panel.setAttribute("aria-label", TITLE);
+  panel.innerHTML = '<div class="hc-head"><div><b>Hali</b> <span class="hc-ai">AI assistant</span><small>the Harmony AI receptionist</small></div>' +
     '<button class="hc-x" type="button" aria-label="Close chat">&times;</button></div>' +
     '<div class="hc-log" role="log" aria-live="polite"></div>' +
-    '<p class="hc-note">HALI is an AI. Your messages go to Harmony.</p>' +
+    '<p class="hc-note">Hali is an AI assistant. Messages go to Harmony AI. Chat down? Call or text ' +
+    '<a href="tel:+19102945771">(910) 294-5771</a>.</p>' +
     '<form class="hc-form"><label class="hc-sr" style="position:absolute;left:-9999px" for="hc-in">Your message</label>' +
     '<textarea id="hc-in" rows="1" maxlength="1000" placeholder="Type your question"></textarea>' +
     '<button type="submit">Send</button></form>';
@@ -88,15 +112,16 @@
     btn.classList.toggle("hc-open", open);   // the floating button hides while the chat is open
     if (open && !opened) {
       opened = true;
-      add("Hi, I'm HALI, Harmony's AI assistant. Ask me about our services, prices or the Brunswick County Index, or leave a message for Harmony.", "h");
+      add(GREETING, "h");
     }
     if (open) input.focus(); else if (btn.offsetParent) btn.focus();
   }
   btn.addEventListener("click", function () { toggle(panel.hidden); });
   document.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("[data-hali-chat]");
+    var t = e.target.closest && e.target.closest("[data-hali-chat],a[href$='#chat-with-hali']");
     if (t) { e.preventDefault(); toggle(true); }
   });
+  if (location.hash === "#chat-with-hali") setTimeout(function () { toggle(true); }, 0);
   window.HaliChat = { open: function () { toggle(true); }, close: function () { toggle(false); } };
   panel.querySelector(".hc-x").addEventListener("click", function () { toggle(false); });
   panel.addEventListener("keydown", function (e) { if (e.key === "Escape") toggle(false); });
@@ -113,9 +138,9 @@
     fetch(ENDPOINT, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ session: sid, site: SITE, message: text })
-    }).then(function (r) { return r.json(); })
+    }).then(function (r) { if (!r.ok) throw new Error("chat " + r.status); return r.json(); })
       .then(function (d) { wait.textContent = (d && d.reply) || FALLBACK; })
       .catch(function () { wait.textContent = FALLBACK; })
-      .then(function () { busy = false; input.focus(); });
+      .then(function () { busy = false; log.scrollTop = log.scrollHeight; input.focus(); });
   });
 })();
