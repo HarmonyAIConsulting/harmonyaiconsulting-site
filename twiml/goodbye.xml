@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Say voice="Polly.Joanna">Thank you. Harmony A I will call you back today. Goodbye.</Say>
+  <Hangup/>
+</Response>

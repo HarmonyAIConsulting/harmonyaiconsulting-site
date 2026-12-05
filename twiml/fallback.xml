@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Twilio safety net (FIX ENTRANCES 2026-12-05): the number's FALLBACK URL (GET). Used only when Hali's line fails. -->
+<Response>
+  <Say voice="Polly.Joanna">You've reached Harmony A I. Leave your name and number and I'll call you back today.</Say>
+  <Record maxLength="120" playBeep="true" timeout="8" transcribe="true" transcribeCallback="https://voice.harmonyaiconsulting.com/missed" action="https://harmonyaiconsulting.com/twiml/goodbye.xml" method="GET"/>
+  <Say voice="Polly.Joanna">I did not hear a message. Please call back or text this number. Goodbye.</Say>
+</Response>
