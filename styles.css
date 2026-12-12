@@ -160,7 +160,8 @@ p { margin: 0; }
 .trust { background: var(--bg-2); border-block: 1px solid var(--line); }
 .trust-in { max-width: var(--w); margin: 0 auto; padding: 40px 24px 26px; display: grid; grid-template-columns: 1.1fr 1.4fr; gap: 28px 40px; align-items: center; }
 .me { display: flex; gap: 20px; align-items: center; }
-.me img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex: none; border: 3px solid transparent;
+.me picture { flex: none; display: block; line-height: 0; }
+.me img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: 55% 28%; flex: none; border: 3px solid transparent;
   background: linear-gradient(var(--bg-2), var(--bg-2)) padding-box, var(--grad) border-box; }
 .me h2 { font-size: 1.75rem; margin: 0 0 6px; max-width: none; }
 .me p { color: var(--muted); font-size: 1.05rem; }
