@@ -68,6 +68,18 @@ ul.checks li::before{content:"";position:absolute;left:18px;top:23px;width:16px;
 .questions{text-align:center;margin:28px 0 0}
 footer{margin-top:48px;padding:24px 0 40px;border-top:1px solid var(--line);font-size:17px;color:var(--muted)}
 footer p{margin:6px 0}
+.why{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.why li{padding:14px 18px 14px 50px;position:relative;background:var(--navy-2);border:1px solid var(--line);border-radius:16px}
+.why li::before{content:"";position:absolute;left:18px;top:21px;width:16px;height:9px;border-left:3px solid var(--gold-2);border-bottom:3px solid var(--gold-2);transform:rotate(-45deg)}
+.cards{display:grid;gap:14px}
+.card{padding:20px;background:var(--navy-2);border:1px solid var(--line);border-top:4px solid var(--purple);border-radius:18px}
+.card h3{font:700 23px/1.25 var(--head);margin:0 0 4px}
+.card .cprice{font:700 26px/1.2 var(--head);color:var(--gold-2);margin:0 0 6px}
+.card .cnote{color:var(--muted);margin:0 0 12px}
+.btn-sm{display:block;text-align:center;padding:14px 22px;border-radius:999px;background:var(--gold-2);color:#15101b;font:700 21px/1.1 var(--head);text-decoration:none}
+.btn-sm:hover{background:#ffdc85}
+.delivery{margin:20px 0 0;padding:16px 18px;border-left:4px solid var(--gold-2);background:rgba(255,209,102,.07);border-radius:0 12px 12px 0}
+@media (min-width:700px){.cards{grid-template-columns:1fr 1fr}}
 @media (min-width:760px){.hero{padding-top:56px}}
 </style>
 </head>
@@ -85,6 +97,16 @@ footer p{margin:6px 0}
       <a class="btn" href="https://buy.stripe.com/14AfZ9eKHfN51vU0VkeIw2j" rel="noopener">Order Now</a>
     </div>
   </div></section>
+
+  <section class="wrap" aria-labelledby="why-h">
+    <h2 id="why-h">Why ours is different</h2>
+    <ul class="why">
+      <li>It looks like YOUR pet. We keep the markings that make them yours.</li>
+      <li>Free preview before your final file.</li>
+      <li>Portraits by email in 24 to 48 hours.</li>
+      <li>Honest label: made with AI from your photos.</li>
+    </ul>
+  </section>
 
   <section class="wrap" aria-labelledby="styles-h">
     <h2 id="styles-h">Pick a style</h2>
@@ -115,6 +137,43 @@ footer p{margin:6px 0}
     </ul>
     <p class="deadline">Video orders by Dec 20.</p>
 
+  </section>
+
+  <section class="wrap" aria-labelledby="more-h">
+    <h2 id="more-h">Add more</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Family Portrait: add the kids</h3>
+        <p class="cprice">$44</p>
+        <p class="cnote">Ordered by a parent or legal guardian.</p>
+        <a class="btn-sm" href="https://buy.stripe.com/00wfZ931ZgR91vU0VkeIw2k" rel="noopener" aria-label="Buy Family Portrait: add the kids, $44">Buy</a>
+      </div>
+      <div class="card">
+        <h3>In Loving Memory: add a loved one who passed</h3>
+        <p class="cprice">$49</p>
+        <p class="cnote">Gentle and calm. No wings or halos unless you ask.</p>
+        <a class="btn-sm" href="https://buy.stripe.com/7sYbITeKHcATeiG5bAeIw2l" rel="noopener" aria-label="Buy In Loving Memory: add a loved one who passed, $49">Buy</a>
+      </div>
+      <div class="card">
+        <h3>Christmas Storybook, 10-page PDF</h3>
+        <p class="cprice">$29</p>
+        <a class="btn-sm" href="https://buy.stripe.com/3cIeV5cCzgR9eiGfQeeIw2m" rel="noopener" aria-label="Buy Christmas Storybook, 10-page PDF, $29">Buy</a>
+      </div>
+      <div class="card">
+        <h3>Christmas Story Video, 30-60 seconds</h3>
+        <p class="cprice">$49</p>
+        <a class="btn-sm" href="https://buy.stripe.com/6oU00b1XV6cv5Ma6fEeIw2n" rel="noopener" aria-label="Buy Christmas Story Video, 30-60 seconds, $49">Buy</a>
+      </div>
+      <div class="card">
+        <h3>Complete Bundle: portrait + story video + storybook</h3>
+        <p class="cprice">$89</p>
+        <a class="btn-sm" href="https://buy.stripe.com/eVq7sDbyvdEX5Ma7jIeIw2o" rel="noopener" aria-label="Buy Complete Bundle: portrait + story video + storybook, $89">Buy</a>
+      </div>
+    </div>
+    <p class="delivery">Portraits: 24 to 48 hours. Storybook, story video and bundle: 3 to 5 days; order by Dec 18 for Christmas. Offer ends Dec 24.</p>
+  </section>
+
+  <section class="wrap">
     <p class="questions">Questions? Call/text <a href="tel:+19102945771">(910) 294-5771</a>, Mon–Fri 9–5.</p>
   </section>
 </main>
