@@ -15,7 +15,7 @@
         '<input type="hidden" name="request_id"><input type="hidden" name="offer" value="assessment">',
         '<div class="fp-field"><label for="county">Business location</label><select id="county" name="county" required><option value="">Choose a county</option><option>Brunswick, NC</option><option>Horry, SC</option><option>Other</option><option>Existing service request</option></select></div>',
         '<div class="fp-field"><label for="town">Town</label><input id="town" name="town" autocomplete="address-level2" required></div>',
-        '<div class="fp-field"><label for="reply_method">How should we reply?</label><select id="reply_method" name="reply_method"><option value="email">Email</option><option value="call">Call me</option></select></div>'
+        '<div class="fp-field"><label for="reply_method">How should I reply?</label><select id="reply_method" name="reply_method"><option value="email">Email</option><option value="call">Call me</option></select></div>'
       ].join(""));
     }
     if (window.crypto && window.crypto.randomUUID) fields.request_id.value = window.crypto.randomUUID();
