@@ -89,19 +89,15 @@
   <p>&copy; 2026 Harmony AI. All rights reserved.</p>
 </footer>
 <script>
-// /contact/?offer=ai-visibility: the free AI Visibility Check, emailed. No sales call, phone optional.
+// /contact/?offer=ai-visibility: words for the free AI Visibility Check. form.js handles the phone rule, subject and button.
 (function(){
   if (new URLSearchParams(location.search).get("offer") !== "ai-visibility") return;
   var $ = function(q){ return document.querySelector(q); };
   document.title = "Free AI Visibility Check | Harmony AI";
   var h = $(".fp-form-col h1"); if (h) h.innerHTML = 'Your free <span class="grad">AI Visibility Check.</span>';
   var l = $(".fp-lede"); if (l) l.textContent = "I ask ChatGPT about your trade and town, then email you the question, the answer and the date I checked. No sales call.";
-  var sub = $('input[name="subject"]'); if (sub) sub.value = "Free AI Visibility Check request";
-  var src = $('input[name="source_page"]'); if (src) src.value = "contact-ai-visibility";
-  var ph = $("#phone"); if (ph) { ph.required = false; var pl = $('label[for="phone"]'); if (pl) pl.innerHTML = 'Phone <span class="opt">(optional)</span>'; ph.closest(".fp-field").setAttribute("data-hali", "Phone is optional. Your results come by email."); }
   var ml = $('label[for="message"]'); if (ml) ml.textContent = "Which trade and town should I check?";
   var m = $("#message"); if (m) { m.placeholder = "Plumber in Little River"; m.closest(".fp-field").setAttribute("data-hali", "Tell me the trade and the town your customers search in."); }
-  var b = $('.fp-actions button[type="submit"]'); if (b) b.innerHTML = "Email my free check &rarr;";
   var pv = $(".fp-privacy"); if (pv) pv.innerHTML = 'I\'ll use this only to send your check. See my <a href="https://harmonyaiconsulting.com/privacy-policy">Privacy Policy</a>.';
 })();
 </script>
