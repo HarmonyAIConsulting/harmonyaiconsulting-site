@@ -17,7 +17,7 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!form.reportValidity()) return;
+    if (btn.disabled || !form.reportValidity()) return;
     err.hidden = true;
     btn.disabled = true;
     btn.textContent = "Sending...";
@@ -29,7 +29,7 @@
       body: JSON.stringify(data)
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
       .then(function (res) {
-        if (res.ok && res.body.success !== false) { window.location.href = form.getAttribute("data-thanks"); }
+        if (res.ok && res.body.success === true) { window.location.href = form.getAttribute("data-thanks"); }
         else { fail(); }
       })
       .catch(fail);
