@@ -1,0 +1,25 @@
+/* Premium skin for the campaign pages (Dec 15, 2026): same fonts, gold and header as the main site.
+   Loaded after each page's own inline style, so it only restyles; page content is unchanged. */
+@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/atkinson-hyperlegible-next.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/space-grotesk.woff2) format('woff2')}
+:root{--gold:#ffd166;--gold-2:#d4af37;--line:rgba(255,255,255,.12);--head:"Space Grotesk","Segoe UI",system-ui,sans-serif;--sans:"Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif}
+body{font:400 19px/1.6 var(--sans);background:radial-gradient(1200px 600px at 80% -10%,rgba(157,78,221,.16),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(255,209,102,.08),transparent 60%),#07060d}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.02em}
+h1{line-height:1.05}
+a{color:var(--gold)}
+nav{position:sticky;top:0;z-index:20;max-width:none;padding:12px max(24px,calc((100% - 1100px)/2));background:rgba(7,6,13,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav a{color:#f5f4fa;text-decoration:none;font-weight:600}
+nav a[href^="tel:"]{color:var(--gold);margin-left:auto}
+nav .brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+nav .brand img{width:44px;height:44px}
+nav .brand-text{display:flex;flex-direction:column;line-height:1.15}
+nav .brand-name{font:700 1.25rem var(--head)}
+nav .brand-tag{font-size:.95rem;color:#c9c5dc;font-weight:400}
+.button{background:linear-gradient(180deg,var(--gold),var(--gold-2));color:#1a1405;border-radius:999px;padding:14px 26px;box-shadow:0 10px 30px -10px rgba(255,209,102,.6),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .2s}
+.button:hover{transform:translateY(-2px)}
+.button.second,.second{background:transparent;color:var(--gold);border:1px solid rgba(255,209,102,.55);box-shadow:none}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line)}
+.price{color:var(--gold)}
+.notice{border-left-color:var(--gold)}
+footer{border-top-color:var(--line)}
+@media(max-width:640px){nav{gap:12px}nav a:not(.brand):not([href^="tel:"]){display:none}}
