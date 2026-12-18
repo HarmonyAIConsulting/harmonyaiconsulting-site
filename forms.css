@@ -16,7 +16,7 @@ body.form-page { position: relative; min-height: 100vh; display: flex; flex-dire
 .hali-col { position: sticky; top: 96px; display: grid; justify-items: center; gap: 18px; }
 .hali-stage { position: relative; width: min(100%, 360px); display: grid; place-items: center; }
 .hali-stage .halo { width: 96%; }
-.hali-stage .hali { width: min(100%, 340px); height: auto; }
+.hali-stage .hali { width: min(100%, 340px); height: auto; max-width: 100%; min-height: 0; }   /* undo the home-page hero limits, which shrank HALI to ~70px on wide screens */
 .hali-stage.talk .halo { animation-duration: 2.4s; }   /* she pulses faster while you type */
 
 /* HUD: status pill, what HALI is saying, listening bars, progress */
