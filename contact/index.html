@@ -100,8 +100,16 @@
   var src = $('input[name="source_page"]'); if (src) src.value = "contact-ai-visibility";
   var ph = $("#phone"); if (ph) { ph.required = true; ph.closest(".fp-field").setAttribute("data-hali", "Your results come by email. Your number is only for a quick question about your check."); }
   var intro = $(".say.in"); if (intro) intro.textContent = "Tell me your trade and town. Your free check comes by email.";
-  var ml = $('label[for="message"]'); if (ml) ml.textContent = "Which trade and town should I check?";
-  var m = $("#message"); if (m) { m.placeholder = "Plumber in Little River"; m.closest(".fp-field").setAttribute("data-hali", "Tell me the trade and the town your customers search in."); }
+  // Town gets its own box (name="town"), so it lands in the Town column, not in the message.
+  var nf = $("#niche"); if (nf) {
+    var t = document.createElement("div");
+    t.className = "fp-field";
+    t.setAttribute("data-hali", "Which town do your customers search in?");
+    t.innerHTML = '<label for="town">Town your customers search in</label><input id="town" name="town" type="text" autocomplete="address-level2" placeholder="Little River" required>';
+    nf.closest(".fp-field").insertAdjacentElement("afterend", t);
+  }
+  var ml = $('label[for="message"]'); if (ml) ml.innerHTML = 'Anything else I should check? <span class="opt">(optional)</span>';
+  var m = $("#message"); if (m) { m.required = false; m.placeholder = "Your trade if you picked Other, or the question your customers ask"; m.closest(".fp-field").setAttribute("data-hali", "Optional. Add your trade if you picked Other."); }
   var b = $('.fp-actions button[type="submit"]'); if (b) b.innerHTML = "Email my free check &rarr;";
   var pv = $(".fp-privacy"); if (pv) pv.innerHTML = 'I\'ll use this only to send your check. See my <a href="https://harmonyaiconsulting.com/privacy-policy">Privacy Policy</a>.';
 })();
