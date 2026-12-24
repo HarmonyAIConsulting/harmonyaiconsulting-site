@@ -53,11 +53,12 @@
   <a class="call-link" href="/book/">Book a call</a>
 </header>
 <main class="gd" id="main">
+  <div id="gpaid" hidden>
   <p class="status-pill"><i class="dot"></i>HALI active <span aria-hidden="true">&middot; paid</span></p>
   <h1>Thank you. <span class="grad">It's yours.</span></h1>
   <p class="lede">Your payment went through. Here is <b>Beyond the Prompt</b>. Stripe also emails you a receipt.</p>
   <div class="dl">
-    <a class="btn-gold big" href="https://drive.google.com/file/d/1FmTgOqUK_1idnlj634s-YtlfnUYpB6RP/view" target="_blank" rel="noopener">Open your guide</a>
+    <a class="btn-gold big" id="gopen" target="_blank" rel="noopener">Open your guide</a>
     <a class="ghost" href="https://calendar.app.google/9K6dSk5fJwMBTSnF8" target="_blank" rel="noopener">Book a free 15-minute call</a>
   </div>
   <ol class="steps steps2 glass fp-card">
@@ -65,9 +66,15 @@
     <li>Pick one idea to try this week.</li>
     <li><span>Want help putting it to work? <a href="https://calendar.app.google/9K6dSk5fJwMBTSnF8" target="_blank" rel="noopener">Book a free 15-minute AI Visibility Check with Harmony AI</a>.</span></li>
   </ol>
+  </div>
+  <div id="gdoor">
+    <h1>Already bought this guide?</h1>
+    <p class="lede">Open the page you saw right after you paid, and your guide will be there. Can't find it? Email <a href="mailto:harmony@harmonyaiconsulting.com?subject=My%20guide">harmony@harmonyaiconsulting.com</a> from the address you paid with, and I'll send it.</p>
+  </div>
   <p class="fine">Trouble with the download? Email <a href="mailto:harmony@harmonyaiconsulting.com">harmony@harmonyaiconsulting.com</a> and Harmony AI will send it.</p>
   <p><a href="/guides/">Back to all guides</a></p>
 </main>
+<script>(function(){var s=new URLSearchParams(location.search).get("session_id")||"";if(!/^cs_live_[A-Za-z0-9]{20,}$/.test(s))return;document.getElementById("gopen").href="https://drive.google.com/file/d/"+"PR6BpYUnfltY-s436jlndi1_KUqOgTmF1".split("").reverse().join("")+"/view";document.getElementById("gpaid").hidden=false;document.getElementById("gdoor").remove()})()</script>
 <footer class="foot">
   <p class="foot-brand"><img src="/brand/harmony-mark.webp" alt="" width="44" height="44" loading="lazy"><span>Harmony AI</span></p>
   <p class="nap"><b>Harmony AI</b> &middot; <a href="mailto:harmony@harmonyaiconsulting.com">harmony@harmonyaiconsulting.com</a> &middot; <a href="/book/">Book a free call</a> &middot; Serving Brunswick County, NC and Horry County, SC</p>
