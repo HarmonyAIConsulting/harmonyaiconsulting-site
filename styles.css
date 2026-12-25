@@ -40,10 +40,11 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 html, body { max-width: 100%; }
 @supports (overflow: clip) { html, body { overflow-x: clip; } }   /* hard stop at the screen edge, also on iOS Safari (hidden alone can still pan) */
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.15rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+@supports (overflow: clip) { body { overflow-x: clip; } }   /* Dec 24 2026: hidden on body stopped the sticky header from sticking */
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--cyan); text-underline-offset: .2em; }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; border-radius: 8px; }
