@@ -111,7 +111,15 @@
   var ml = $('label[for="message"]'); if (ml) ml.innerHTML = 'Anything else I should check? <span class="opt">(optional)</span>';
   var m = $("#message"); if (m) { m.required = false; m.placeholder = "Your trade if you picked Other, or the question your customers ask"; m.closest(".fp-field").setAttribute("data-hali", "Optional. Add your trade if you picked Other."); }
   var b = $('.fp-actions button[type="submit"]'); if (b) b.innerHTML = "Email my free check &rarr;";
-  var pv = $(".fp-privacy"); if (pv) pv.innerHTML = 'I\'ll use this only to send your check. See my <a href="https://harmonyaiconsulting.com/privacy-policy">Privacy Policy</a>.';
+  // Optional email choice (name="marketing_consent"): without this tick, the follow-up emails after the check are never made.
+  var sc = $(".fp-consent"); if (sc) {
+    var mc = document.createElement("div");
+    mc.className = "fp-field fp-consent";
+    mc.setAttribute("data-hali", "Optional. Leave it unchecked and you'll only get your check.");
+    mc.innerHTML = '<label class="fp-check" for="marketing_consent"><input id="marketing_consent" name="marketing_consent" type="checkbox" value="yes"><span>Yes, Harmony AI may also email me a few follow-ups about being found online. Optional. Unsubscribe any time.</span></label>';
+    sc.insertAdjacentElement("beforebegin", mc);
+  }
+  var pv = $(".fp-privacy"); if (pv) pv.innerHTML = 'I\'ll use this to send your check, and follow-ups only if you tick the box. See my <a href="https://harmonyaiconsulting.com/privacy-policy">Privacy Policy</a>.';
 })();
 </script>
 <script src="/hali-ui.js" defer></script>
