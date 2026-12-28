@@ -40,7 +40,7 @@
     <div class="hud glass" aria-hidden="true">
       <div class="hud-row"><p class="status-pill"><i class="dot"></i><span class="hud-state">Ready</span></p><span class="eq"><i></i><i></i><i></i><i></i></span></div>
       <p class="say in">Welcome aboard! Let's get your onboarding started.</p>
-      <div class="hud-sub"><span>HALI is with you</span><span class="hud-count">0 of 5 details</span></div>
+      <div class="hud-sub"><span>HALI is with you</span><span class="hud-count">0 of 13 details</span></div>
       <div class="prog"><i></i></div>
     </div>
   </aside>
@@ -74,10 +74,10 @@
           <div class="fp-field wide" data-hali="What's your business called?"><label for="organization">Business name</label><input id="organization" name="organization" type="text" autocomplete="organization" required></div>
           <div class="fp-field wide" data-hali="Got a website? Skip it if not."><label for="website">Business website <span class="opt">(optional)</span></label><input id="website" name="website" type="url" inputmode="url" placeholder="https://yourwebsite.com"></div>
           <div class="fp-field wide" data-hali="Your Google Business Profile link helps me a lot."><label for="google_business_profile">Google Business Profile link <span class="opt">(optional)</span></label><input id="google_business_profile" name="google_business_profile" type="url" inputmode="url" placeholder="https://g.page/..."></div>
-          <div class="fp-field" data-hali="What kind of work do you do?"><label for="industry">Industry or niche</label><input id="industry" name="industry" type="text" placeholder="Plumbing, landscaping, restaurant..."></div>
-          <div class="fp-field" data-hali="How long have you been at it?"><label for="years_in_business">Years in business</label><input id="years_in_business" name="years_in_business" type="text" inputmode="numeric"></div>
-          <div class="fp-field" data-hali="How big is the team?"><label for="employees">Number of employees</label><input id="employees" name="employees" type="text" inputmode="numeric"></div>
-          <div class="fp-field wide" data-hali="Tell me in your own words what you do."><label for="description">Business description</label><textarea id="description" name="description" rows="3" placeholder="What you do, who you do it for, what makes you different."></textarea></div>
+          <div class="fp-field" data-hali="What kind of work do you do?"><label for="industry">Industry or niche</label><input id="industry" name="industry" type="text" placeholder="Plumbing, landscaping, restaurant..." required></div>
+          <div class="fp-field" data-hali="How long have you been at it?"><label for="years_in_business">Years in business</label><input id="years_in_business" name="years_in_business" type="text" inputmode="numeric" required></div>
+          <div class="fp-field" data-hali="How big is the team?"><label for="employees">Number of employees</label><input id="employees" name="employees" type="text" inputmode="numeric" required></div>
+          <div class="fp-field wide" data-hali="Tell me in your own words what you do."><label for="description">Business description</label><textarea id="description" name="description" rows="3" placeholder="What you do, who you do it for, what makes you different." required></textarea></div>
         </div>
       </fieldset>
 
@@ -95,9 +95,9 @@
         <legend><span class="step">Step 4 of 5</span>Your market.</legend>
         <p class="hali-say">This helps me write things your customers care about.</p>
         <div class="fp-grid">
-          <div class="fp-field wide" data-hali="What do you sell or do most?"><label for="main_services">Main services or products</label><textarea id="main_services" name="main_services" rows="2"></textarea></div>
-          <div class="fp-field wide" data-hali="Who's your ideal customer?"><label for="target_audience">Core target audience</label><textarea id="target_audience" name="target_audience" rows="2"></textarea></div>
-          <div class="fp-field wide" data-hali="Who do you compete with?"><label for="competitors">Top 3 competitors</label><textarea id="competitors" name="competitors" rows="2"></textarea></div>
+          <div class="fp-field wide" data-hali="What do you sell or do most?"><label for="main_services">Main services or products</label><textarea id="main_services" name="main_services" rows="2" required></textarea></div>
+          <div class="fp-field wide" data-hali="Who's your ideal customer?"><label for="target_audience">Core target audience</label><textarea id="target_audience" name="target_audience" rows="2" required></textarea></div>
+          <div class="fp-field wide" data-hali="Who do you compete with?"><label for="competitors">Top 3 competitors</label><textarea id="competitors" name="competitors" rows="2" required></textarea></div>
           <div class="fp-field wide" data-hali="Any specials running right now?"><label for="special_offers">Special offers or promos <span class="opt">(optional)</span></label><textarea id="special_offers" name="special_offers" rows="2"></textarea></div>
         </div>
       </fieldset>
@@ -106,7 +106,7 @@
         <legend><span class="step">Step 5 of 5</span>Final details.</legend>
         <p class="hali-say">Almost done.</p>
         <div class="fp-grid">
-          <div class="fp-field wide" data-hali="Simple color names are perfect."><label for="brand_colors">Brand colors</label><input id="brand_colors" name="brand_colors" type="text" placeholder="For example: navy blue, gold, white"></div>
+          <div class="fp-field wide" data-hali="Simple color names are perfect."><label for="brand_colors">Brand colors</label><input id="brand_colors" name="brand_colors" type="text" placeholder="For example: navy blue, gold, white" required></div>
           <div class="fp-field wide" data-hali="Just where it's hosted. Please don't type any passwords."><label for="domain_host">Where is your domain or website hosted? <span class="opt">(optional)</span></label><input id="domain_host" name="domain_host" type="text" placeholder="For example: GoDaddy, Squarespace, Wix, not sure">
             <p class="fp-note">Please don't send passwords or logins here. Harmony AI will set up access with you safely.</p></div>
           <div class="fp-field wide" data-hali="Send your logo and photos through the upload link.">
